@@ -19,18 +19,33 @@ class String
   # If you want to check explicitly for one case, use its check method,
   # e.g. snake_case? for snake_case, etc...
   #
+  # @example
+  #   'example'.letter_case                                          # => :snake_case
+  #   '_snake_case'.letter_case(allow_prefixed_underscores: false)   # => nil
+  #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Symbol,nil] symbol of type, nil if no match
   def letter_case(allow_prefixed_underscores: true)
     LuckyCase.case self, allow_prefixed_underscores: allow_prefixed_underscores
   end
 
-  # easter egg version of #letter_case
+  # Easter egg alias for #letter_case
+  #
+  # @example
+  #   'example'.lucky_case                                           # => :snake_case
+  #   '_snake_case'.lucky_case(allow_prefixed_underscores: false)    # => nil
+  #
+  # @param [Boolean] allow_prefixed_underscores
+  # @return [Symbol,nil] symbol of type, nil if no match
   def lucky_case(allow_prefixed_underscores: true)
     LuckyCase.case self, allow_prefixed_underscores: allow_prefixed_underscores
   end
 
   # Get types of cases of string (keys of LuckyCase.CASES)
+  #
+  # @example
+  #   'example'.letter_cases                                         # => [:snake_case, :camel_case, :dash_case, :word_case]
+  #   '_lotofcases'.letter_cases(allow_prefixed_underscores: false)  # => nil
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Array<Symbol>,nil] symbols of types, nil if no one matches
@@ -38,25 +53,53 @@ class String
     LuckyCase.cases self, allow_prefixed_underscores: allow_prefixed_underscores
   end
 
-  # easter egg version of #letter_cases
+  # Easter egg alias for #letter_cases
+  #
+  # @example
+  #   'example'.lucky_cases                                          # => [:snake_case, :camel_case, :dash_case, :word_case]
+  #   '_lotofcases'.lucky_cases(allow_prefixed_underscores: false)   # => nil
+  #
+  # @param [Boolean] allow_prefixed_underscores
+  # @return [Array<Symbol>,nil] symbols of types, nil if no one matches
   def lucky_cases(allow_prefixed_underscores: true)
     LuckyCase.cases self, allow_prefixed_underscores: allow_prefixed_underscores
   end
 
   # Convert a string into the given case type
   #
-  # @param [Symbol,String] case_type
+  # @example
+  #   'some_snake'.convert_case(:pascal_case)                                    # => 'SomeSnake'
+  #   'some_snake'.convert_case('DASH_CASE')                                     # => 'some-snake'
+  #   '_some_snake'.convert_case(:camel_case, preserve_prefixed_underscores: false) # => 'someSnake'
+  #
+  # @param [Symbol,String] case_type case-insensitive case type name, e.g. :snake_case or 'SNAKE_CASE'
   # @param [Boolean] preserve_prefixed_underscores
+  # @raise [InvalidCaseError] if case_type is not valid
   # @return [String]
   def convert_case(case_type, preserve_prefixed_underscores: true)
     LuckyCase.convert_case self, case_type, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into the given case type
+  #
+  # @example
+  #   s = 'some_snake'
+  #   s.convert_case!(:pascal_case) # => 'SomeSnake'
+  #   s                             # => 'SomeSnake'
+  #
+  # @param [Symbol,String] case_type case-insensitive case type name
+  # @param [Boolean] preserve_prefixed_underscores
+  # @raise [InvalidCaseError] if case_type is not valid
+  # @return [String] self
   def convert_case!(case_type, preserve_prefixed_underscores: true)
     set_self_value self.convert_case(case_type, preserve_prefixed_underscores: preserve_prefixed_underscores)
   end
 
   # Check if the string matches any of the available cases
+  #
+  # @example
+  #   'snake_case'.valid_case_string? # => true
+  #   '$pecial'.valid_case_string?    # => false
   #
   # @return [Boolean]
   def valid_case_string?()
@@ -67,22 +110,33 @@ class String
   # UPPER CASE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert all characters inside the string
-  # into upper case
+  # Convert all characters inside the string into upper case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'THIS-ISANEXAMPLE_STRING'
+  # @example
+  #   'this-isAnExample_string'.upper_case # => 'THIS-ISANEXAMPLE_STRING'
   #
   # @return [String]
   def upper_case()
     LuckyCase.upper_case self
   end
 
+  # Convert all characters inside the string in place into upper case
+  #
+  # @example
+  #   s = 'Example'
+  #   s.upper_case! # => 'EXAMPLE'
+  #   s             # => 'EXAMPLE'
+  #
+  # @return [String] self
   def upper_case!()
     set_self_value self.upper_case
   end
 
   # Check if all characters inside the string are upper case
+  #
+  # @example
+  #   'UPPER50984'.upper_case? # => true
+  #   'Upper'.upper_case?      # => false
   #
   # @return [Boolean]
   def upper_case?()
@@ -93,22 +147,33 @@ class String
   # LOWER CASE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert all characters inside the string
-  # into lower case
+  # Convert all characters inside the string into lower case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'this-isanexample_string'
+  # @example
+  #   'this-isAnExample_string'.lower_case # => 'this-isanexample_string'
   #
   # @return [String]
   def lower_case()
     LuckyCase.lower_case self
   end
 
+  # Convert all characters inside the string in place into lower case
+  #
+  # @example
+  #   s = 'Example'
+  #   s.lower_case! # => 'example'
+  #   s             # => 'example'
+  #
+  # @return [String] self
   def lower_case!()
     set_self_value self.lower_case
   end
 
   # Check if all characters inside the string are lower case
+  #
+  # @example
+  #   'lower_cheese'.lower_case? # => true
+  #   'Lower'.lower_case?        # => false
   #
   # @return [Boolean]
   def lower_case?()
@@ -119,11 +184,11 @@ class String
   # SNAKE CASE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert the given string from any case
-  # into snake case
+  # Convert the string from any case into snake case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'this_is_an_example_string'
+  # @example
+  #   'this-isAnExample_string'.snake_case                           # => 'this_is_an_example_string'
+  #   '_ExampleString'.snake_case(preserve_prefixed_underscores: false) # => 'example_string'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -131,11 +196,24 @@ class String
     LuckyCase.snake_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into snake case
+  #
+  # @example
+  #   s = 'ExampleString'
+  #   s.snake_case! # => 'example_string'
+  #   s             # => 'example_string'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def snake_case!(preserve_prefixed_underscores: true)
     set_self_value self.snake_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is snake case
+  #
+  # @example
+  #   'valid_snake_case'.snake_case?                              # => true
+  #   '_snake_case'.snake_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -143,11 +221,11 @@ class String
     LuckyCase.snake_case? self, allow_prefixed_underscores: allow_prefixed_underscores
   end
 
-  # Convert the given string from any case
-  # into upper snake case
+  # Convert the string from any case into upper snake case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'THIS_IS_AN_EXAMPLE_STRING'
+  # @example
+  #   'this-isAnExample_string'.upper_snake_case                           # => 'THIS_IS_AN_EXAMPLE_STRING'
+  #   '_ExampleString'.upper_snake_case(preserve_prefixed_underscores: false) # => 'EXAMPLE_STRING'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -155,11 +233,24 @@ class String
     LuckyCase.upper_snake_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into upper snake case
+  #
+  # @example
+  #   s = 'ExampleString'
+  #   s.upper_snake_case! # => 'EXAMPLE_STRING'
+  #   s                   # => 'EXAMPLE_STRING'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def upper_snake_case!(preserve_prefixed_underscores: true)
     set_self_value self.upper_snake_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is upper snake case
+  #
+  # @example
+  #   'UPPER_SNAKE'.upper_snake_case?                                # => true
+  #   '_UPPER_SNAKE'.upper_snake_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -171,11 +262,11 @@ class String
   # PASCAL CASE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert the given string from any case
-  # into pascal case
+  # Convert the string from any case into pascal case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'ThisIsAnExampleString'
+  # @example
+  #   'this-isAnExample_string'.pascal_case                           # => 'ThisIsAnExampleString'
+  #   '_example_string'.pascal_case(preserve_prefixed_underscores: false) # => 'ExampleString'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -183,11 +274,24 @@ class String
     LuckyCase.pascal_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into pascal case
+  #
+  # @example
+  #   s = 'example_string'
+  #   s.pascal_case! # => 'ExampleString'
+  #   s              # => 'ExampleString'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def pascal_case!(preserve_prefixed_underscores: true)
     set_self_value self.pascal_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is upper pascal case
+  #
+  # @example
+  #   'PascalCase'.pascal_case?                                    # => true
+  #   '_PascalCase'.pascal_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -199,11 +303,11 @@ class String
   # CAMEL CASE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert the given string from any case
-  # into camel case
+  # Convert the string from any case into camel case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'thisIsAnExampleString'
+  # @example
+  #   'this-isAnExample_string'.camel_case                           # => 'thisIsAnExampleString'
+  #   '_example_string'.camel_case(preserve_prefixed_underscores: false) # => 'exampleString'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -211,11 +315,24 @@ class String
     LuckyCase.camel_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into camel case
+  #
+  # @example
+  #   s = 'example_string'
+  #   s.camel_case! # => 'exampleString'
+  #   s             # => 'exampleString'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def camel_case!(preserve_prefixed_underscores: true)
     set_self_value self.camel_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is camel case
+  #
+  # @example
+  #   'camelCase'.camel_case?                                    # => true
+  #   '_camelCase'.camel_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -227,11 +344,11 @@ class String
   # DASH CASE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert the given string from any case
-  # into dash case
+  # Convert the string from any case into dash case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'this-is-an-example-string'
+  # @example
+  #   'this-isAnExample_string'.dash_case                           # => 'this-is-an-example-string'
+  #   '_ExampleString'.dash_case(preserve_prefixed_underscores: false) # => 'example-string'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -239,11 +356,24 @@ class String
     LuckyCase.dash_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into dash case
+  #
+  # @example
+  #   s = 'ExampleString'
+  #   s.dash_case! # => 'example-string'
+  #   s            # => 'example-string'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def dash_case!(preserve_prefixed_underscores: true)
     set_self_value self.dash_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is dash case
+  #
+  # @example
+  #   'dash-case'.dash_case?                                    # => true
+  #   '_dash-case'.dash_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -251,11 +381,11 @@ class String
     LuckyCase.dash_case? self, allow_prefixed_underscores: allow_prefixed_underscores
   end
 
-  # Convert the given string from any case
-  # into upper dash case
+  # Convert the string from any case into upper dash case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'THIS-IS-AN-EXAMPLE-STRING'
+  # @example
+  #   'this-isAnExample_string'.upper_dash_case                           # => 'THIS-IS-AN-EXAMPLE-STRING'
+  #   '_ExampleString'.upper_dash_case(preserve_prefixed_underscores: false) # => 'EXAMPLE-STRING'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -263,11 +393,24 @@ class String
     LuckyCase.upper_dash_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into upper dash case
+  #
+  # @example
+  #   s = 'ExampleString'
+  #   s.upper_dash_case! # => 'EXAMPLE-STRING'
+  #   s                  # => 'EXAMPLE-STRING'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def upper_dash_case!(preserve_prefixed_underscores: true)
     set_self_value self.upper_dash_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is upper dash case
+  #
+  # @example
+  #   'DASH-CASE'.upper_dash_case?                                    # => true
+  #   '_DASH-CASE'.upper_dash_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -279,11 +422,11 @@ class String
   # TRAIN CASE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert the given string from any case
-  # into train case
+  # Convert the string from any case into train case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'This-Is-An-Example-String'
+  # @example
+  #   'this-isAnExample_string'.train_case                           # => 'This-Is-An-Example-String'
+  #   '_example_string'.train_case(preserve_prefixed_underscores: false) # => 'Example-String'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -291,11 +434,24 @@ class String
     LuckyCase.train_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into train case
+  #
+  # @example
+  #   s = 'example_string'
+  #   s.train_case! # => 'Example-String'
+  #   s             # => 'Example-String'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def train_case!(preserve_prefixed_underscores: true)
     set_self_value self.train_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is train case
+  #
+  # @example
+  #   'Train-Case'.train_case?                                    # => true
+  #   '_Train-Case'.train_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -307,11 +463,11 @@ class String
   # WORD CASE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert the given string from any case
-  # into word case
+  # Convert the string from any case into word case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'this is an example string'
+  # @example
+  #   'this-isAnExample_string'.word_case                           # => 'this is an example string'
+  #   '_ExampleString'.word_case(preserve_prefixed_underscores: false) # => 'example string'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -319,11 +475,24 @@ class String
     LuckyCase.word_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into word case
+  #
+  # @example
+  #   s = 'ExampleString'
+  #   s.word_case! # => 'example string'
+  #   s            # => 'example string'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def word_case!(preserve_prefixed_underscores: true)
     set_self_value self.word_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is word case
+  #
+  # @example
+  #   'word case'.word_case?                                    # => true
+  #   '_word case'.word_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -331,11 +500,11 @@ class String
     LuckyCase.word_case? self, allow_prefixed_underscores: allow_prefixed_underscores
   end
 
-  # Convert the given string from any case
-  # into upper word case
+  # Convert the string from any case into upper word case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'THIS IS AN EXAMPLE STRING'
+  # @example
+  #   'this-isAnExample_string'.upper_word_case                           # => 'THIS IS AN EXAMPLE STRING'
+  #   '_ExampleString'.upper_word_case(preserve_prefixed_underscores: false) # => 'EXAMPLE STRING'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -343,11 +512,24 @@ class String
     LuckyCase.upper_word_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into upper word case
+  #
+  # @example
+  #   s = 'ExampleString'
+  #   s.upper_word_case! # => 'EXAMPLE STRING'
+  #   s                  # => 'EXAMPLE STRING'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def upper_word_case!(preserve_prefixed_underscores: true)
     set_self_value self.upper_word_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is upper word case
+  #
+  # @example
+  #   'UPPER WORD CASE'.upper_word_case?                            # => true
+  #   '_UPPER WORD'.upper_word_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -355,11 +537,11 @@ class String
     LuckyCase.upper_word_case? self, allow_prefixed_underscores: allow_prefixed_underscores
   end
 
-  # Convert the given string from any case
-  # into capital word case
+  # Convert the string from any case into capital word case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'This Is An Example String'
+  # @example
+  #   'this-isAnExample_string'.capital_word_case                           # => 'This Is An Example String'
+  #   '_example_string'.capital_word_case(preserve_prefixed_underscores: false) # => 'Example String'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -367,11 +549,24 @@ class String
     LuckyCase.capital_word_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into capital word case
+  #
+  # @example
+  #   s = 'example_string'
+  #   s.capital_word_case! # => 'Example String'
+  #   s                    # => 'Example String'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def capital_word_case!(preserve_prefixed_underscores: true)
     set_self_value self.capital_word_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is capital word case
+  #
+  # @example
+  #   'Capital Word Case'.capital_word_case?                              # => true
+  #   '_Capital Word'.capital_word_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -383,11 +578,11 @@ class String
   # SENTENCE CASE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert the given string from any case
-  # into sentence case
+  # Convert the string from any case into sentence case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'This is an example string'
+  # @example
+  #   'this-isAnExample_string'.sentence_case                           # => 'This is an example string'
+  #   '_example_string'.sentence_case(preserve_prefixed_underscores: false) # => 'Example string'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -395,11 +590,24 @@ class String
     LuckyCase.sentence_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into sentence case
+  #
+  # @example
+  #   s = 'example_string'
+  #   s.sentence_case! # => 'Example string'
+  #   s                # => 'Example string'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def sentence_case!(preserve_prefixed_underscores: true)
     set_self_value self.sentence_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is sentence case
+  #
+  # @example
+  #   'Sentence case string'.sentence_case?                              # => true
+  #   '_Sentence case'.sentence_case?(allow_prefixed_underscores: false) # => false
   #
   # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
@@ -413,6 +621,10 @@ class String
 
   # Convert the first character to capital
   #
+  # @example
+  #   'example'.capital                                 # => 'Example'
+  #   '_example'.capital(skip_prefixed_underscores: true) # => '_Example'
+  #
   # @param [Boolean] skip_prefixed_underscores
   # @return [String]
   def capital(skip_prefixed_underscores: false)
@@ -421,21 +633,47 @@ class String
 
   # Convert the first character to capital
   #
+  # @example
+  #   'exAmple'.capitalize                                 # => 'ExAmple'
+  #   '_exAmple'.capitalize(skip_prefixed_underscores: true) # => '_ExAmple'
+  #
   # @param [Boolean] skip_prefixed_underscores
   # @return [String]
   def capitalize(skip_prefixed_underscores: false)
     self.capital skip_prefixed_underscores: skip_prefixed_underscores
   end
 
+  # Convert the first character in place to capital
+  #
+  # @example
+  #   s = 'example'
+  #   s.capital! # => 'Example'
+  #   s          # => 'Example'
+  #
+  # @param [Boolean] skip_prefixed_underscores
+  # @return [String] self
   def capital!(skip_prefixed_underscores: false)
     set_self_value self.capitalize skip_prefixed_underscores: skip_prefixed_underscores
   end
 
+  # Convert the first character in place to capital
+  #
+  # @example
+  #   s = 'exAmple'
+  #   s.capitalize! # => 'ExAmple'
+  #   s             # => 'ExAmple'
+  #
+  # @param [Boolean] skip_prefixed_underscores
+  # @return [String] self
   def capitalize!(skip_prefixed_underscores: false)
     self.capital! skip_prefixed_underscores: skip_prefixed_underscores
   end
 
   # Check if the strings first character is a capital letter
+  #
+  # @example
+  #   'Some'.capital?                                 # => true
+  #   '_some'.capital?(skip_prefixed_underscores: true) # => false
   #
   # @param [Boolean] skip_prefixed_underscores
   # @return [Boolean]
@@ -445,6 +683,10 @@ class String
 
   # Check if the strings first character is a capital letter
   #
+  # @example
+  #   'Some'.capitalized?                                 # => true
+  #   '_Some'.capitalized?(skip_prefixed_underscores: true) # => true
+  #
   # @param [Boolean] skip_prefixed_underscores
   # @return [Boolean]
   def capitalized?(skip_prefixed_underscores: false)
@@ -453,17 +695,34 @@ class String
 
   # Convert the first character to lower case
   #
+  # @example
+  #   'ExAmple'.decapitalize                                 # => 'exAmple'
+  #   '_ExAmple'.decapitalize(skip_prefixed_underscores: true) # => '_exAmple'
+  #
   # @param [Boolean] skip_prefixed_underscores
   # @return [String]
   def decapitalize(skip_prefixed_underscores: false)
     LuckyCase.decapitalize self, skip_prefixed_underscores: skip_prefixed_underscores
   end
 
+  # Convert the first character in place to lower case
+  #
+  # @example
+  #   s = 'ExAmple'
+  #   s.decapitalize! # => 'exAmple'
+  #   s               # => 'exAmple'
+  #
+  # @param [Boolean] skip_prefixed_underscores
+  # @return [String] self
   def decapitalize!(skip_prefixed_underscores: false)
     set_self_value self.decapitalize skip_prefixed_underscores: skip_prefixed_underscores
   end
 
   # Check if the strings first character is a lower letter
+  #
+  # @example
+  #   'somE'.decapitalized?                                 # => true
+  #   '_somE'.decapitalized?(skip_prefixed_underscores: true) # => true
   #
   # @param [Boolean] skip_prefixed_underscores
   # @return [Boolean]
@@ -472,6 +731,10 @@ class String
   end
 
   # Check if the strings first character is a lower letter
+  #
+  # @example
+  #   'soMe'.not_capital?                                 # => true
+  #   '_some'.not_capital?(skip_prefixed_underscores: true) # => true
   #
   # @param [Boolean] skip_prefixed_underscores
   # @return [Boolean]
@@ -483,11 +746,11 @@ class String
   # MIXED CASE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert the given string from any case
-  # into mixed case
+  # Convert the string from any case into mixed case
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'This-Is_anExample-string'
+  # @example
+  #   'this-isAnExample_string'.mixed_case                           # => e.g. 'This-Is_anExample-string'
+  #   '_example_string'.mixed_case(preserve_prefixed_underscores: false) # => e.g. 'Example-STRING'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -495,15 +758,28 @@ class String
     LuckyCase.mixed_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
+  # Convert the string in place into mixed case
+  #
+  # @example
+  #   s = 'example_string'
+  #   s.mixed_case! # => e.g. 'Example-STRING'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def mixed_case!(preserve_prefixed_underscores: true)
     set_self_value self.mixed_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
   # Check if the string is a valid mixed case (without special characters!)
   #
+  # @example
+  #   'mixed_Case'.mixed_case?                              # => true
+  #   '_mixed_Case'.mixed_case?(allow_prefixed_underscores: false) # => false
+  #
+  # @param [Boolean] allow_prefixed_underscores
   # @return [Boolean]
-  def mixed_case?()
-    LuckyCase.mixed_case? self
+  def mixed_case?(allow_prefixed_underscores: true)
+    LuckyCase.mixed_case? self, allow_prefixed_underscores: allow_prefixed_underscores
   end
 
   #----------------------------------------------------------------------------------------------------
@@ -517,8 +793,9 @@ class String
   # dash to underscore
   # underscore to dash
   #
-  # @example conversion
-  #   'this-isAnExample_string' => 'THIS_ISaNeXAMPLE-STRING'
+  # @example
+  #   'this-isAnExample_string'.swap_case                           # => 'THIS_ISaNeXAMPLE-STRING'
+  #   '_Example-Case'.swap_case(preserve_prefixed_underscores: true) # => '_eXAMPLE_cASE'
   #
   # @param [Boolean] preserve_prefixed_underscores
   # @return [String]
@@ -526,8 +803,15 @@ class String
     LuckyCase.swap_case self, preserve_prefixed_underscores: preserve_prefixed_underscores
   end
 
-  #----------------------------------------------------------------------------------------------------
-
+  # Swaps character cases in string in place
+  #
+  # @example
+  #   s = 'Swap_It'
+  #   s.swap_case! # => 'sWAP-iT'
+  #   s            # => 'sWAP-iT'
+  #
+  # @param [Boolean] preserve_prefixed_underscores
+  # @return [String] self
   def swap_case!(preserve_prefixed_underscores: false)
     set_self_value self.swap_case preserve_prefixed_underscores: preserve_prefixed_underscores
   end
@@ -536,15 +820,13 @@ class String
   # CONSTANTIZE
   #----------------------------------------------------------------------------------------------------
 
-  # Convert the string from any case
-  # into pascal case and casts it into a constant
+  # Convert the string from any case into pascal case and casts it into a constant
   #
-  # @example conversion
-  #   'this-isAnExample_string' => ThisIsAnExampleString
-  #   'this/is_an/example_path' => This::IsAn::ExamplePath
+  # @example
+  #   'this-isAnExample_string'.constantize # => ThisIsAnExampleString
+  #   'this/is_an/example_path'.constantize # => This::IsAn::ExamplePath
   #
-  # @param [Boolean] preserve_prefixed_underscores
-  # @return [Constant]
+  # @return [Module,Object]
   def constantize()
     LuckyCase.constantize self
   end
@@ -554,9 +836,9 @@ class String
   #----------------------------------------------------------------------------------------------------
 
   private
-  
+
   def set_self_value(val)
-    self.gsub!(self, val)
+    self.replace(val)
   end
-  
+
 end

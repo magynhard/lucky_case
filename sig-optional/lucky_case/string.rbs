@@ -1,0 +1,127 @@
+class String
+  def letter_case: (?allow_prefixed_underscores: bool) -> LuckyCase::case_type?
+
+  def lucky_case: (?allow_prefixed_underscores: bool) -> LuckyCase::case_type?
+
+  def letter_cases: (?allow_prefixed_underscores: bool) -> Array[LuckyCase::case_type]?
+
+  def lucky_cases: (?allow_prefixed_underscores: bool) -> Array[LuckyCase::case_type]?
+
+  def convert_case: (LuckyCase::case_type_input case_type, ?preserve_prefixed_underscores: bool) -> String
+
+  def convert_case!: (LuckyCase::case_type_input case_type, ?preserve_prefixed_underscores: bool) -> self
+
+  def valid_case_string?: () -> bool
+
+  def upper_case: () -> String
+
+  def upper_case!: () -> self
+
+  def upper_case?: () -> bool
+
+  def lower_case: () -> String
+
+  def lower_case!: () -> self
+
+  def lower_case?: () -> bool
+
+  def snake_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def snake_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def snake_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def upper_snake_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def upper_snake_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def upper_snake_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def pascal_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def pascal_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def pascal_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def camel_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def camel_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def camel_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def dash_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def dash_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def dash_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def upper_dash_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def upper_dash_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def upper_dash_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def train_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def train_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def train_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def word_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def word_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def word_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def upper_word_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def upper_word_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def upper_word_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def capital_word_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def capital_word_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def capital_word_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def sentence_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def sentence_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def sentence_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def capital: (?skip_prefixed_underscores: bool) -> String
+
+  def capitalize: (?skip_prefixed_underscores: bool) -> String
+                | ...
+
+  def capital!: (?skip_prefixed_underscores: bool) -> self
+
+  def capitalize!: (?skip_prefixed_underscores: bool) -> self
+                 | ...
+
+  def capital?: (?skip_prefixed_underscores: bool) -> bool
+
+  def capitalized?: (?skip_prefixed_underscores: bool) -> bool
+
+  def decapitalize: (?skip_prefixed_underscores: bool) -> String
+
+  def decapitalize!: (?skip_prefixed_underscores: bool) -> self
+
+  def decapitalized?: (?skip_prefixed_underscores: bool) -> bool
+
+  def not_capital?: (?skip_prefixed_underscores: bool) -> bool
+
+  def mixed_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def mixed_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def mixed_case?: (?allow_prefixed_underscores: bool) -> bool
+
+  def swap_case: (?preserve_prefixed_underscores: bool) -> String
+
+  def swap_case!: (?preserve_prefixed_underscores: bool) -> self
+
+  def constantize: () -> untyped
+end

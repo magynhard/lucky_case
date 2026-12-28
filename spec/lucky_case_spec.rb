@@ -1502,3 +1502,261 @@ RSpec.describe LuckyCase, '#valid_case_string?' do
 end
 
 #----------------------------------------------------------------------------------------------------
+
+RSpec.describe LuckyCase, 'extended coverage' do
+  describe 'constants' do
+    it 'defines LuckyCase::VERSION' do
+      expect(LuckyCase::VERSION).to be_a(String)
+      expect(LuckyCase::VERSION).not_to be_empty
+    end
+
+    it 'defines all 12 CASES as Regexp instances' do
+      expected_keys = %i[
+        snake_case upper_snake_case pascal_case camel_case
+        dash_case upper_dash_case train_case word_case
+        upper_word_case capital_word_case sentence_case mixed_case
+      ]
+      expect(LuckyCase::CASES.keys).to eql(expected_keys)
+      expected_keys.each do |key|
+        expect(LuckyCase::CASES[key]).to be_a(Regexp)
+      end
+    end
+
+    it 'defines all 3 FORMATS as Regexp instances' do
+      expect(LuckyCase::FORMATS.keys).to eql(%i[capital upper_case lower_case])
+      LuckyCase::FORMATS.each_value do |regex|
+        expect(regex).to be_a(Regexp)
+      end
+    end
+  end
+
+  describe '#case extended' do
+    it 'rejects prefixed underscores when allow_prefixed_underscores is false' do
+      expect(LuckyCase.case('_snake_case', allow_prefixed_underscores: false)).to be_nil
+      expect(LuckyCase.case('__PascalCase', allow_prefixed_underscores: false)).to be_nil
+      expect(LuckyCase.case('___UPPER_SNAKE', allow_prefixed_underscores: false)).to be_nil
+    end
+
+    it 'respects priority order for multi-match strings' do
+      expect(LuckyCase.case('validformultiple')).to eql(:snake_case)
+      expect(LuckyCase.case('UPPER')).to eql(:upper_snake_case)
+      expect(LuckyCase.case('Single')).to eql(:pascal_case)
+    end
+
+    it 'handles empty, underscores-only, and single-character edge cases' do
+      expect(LuckyCase.case('')).to be_nil
+      expect(LuckyCase.case('___')).to be_nil
+      expect(LuckyCase.case('a')).to eql(:mixed_case)
+      expect(LuckyCase.case('A')).to eql(:train_case)
+    end
+  end
+
+  describe '#cases extended' do
+    it 'returns nil for invalid, empty, and underscores-only strings' do
+      expect(LuckyCase.cases('$$$')).to be_nil
+      expect(LuckyCase.cases('')).to be_nil
+      expect(LuckyCase.cases('___')).to be_nil
+    end
+
+    it 'excludes :mixed_case when another case matches and keeps it when alone' do
+      expect(LuckyCase.cases('snake_case_string')).to eql(%i[snake_case])
+      expect(LuckyCase.cases('mixed_Case-string')).to eql(%i[mixed_case])
+    end
+
+    it 'handles single-character strings' do
+      expect(LuckyCase.cases('a')).to eql(%i[mixed_case])
+      expect(LuckyCase.cases('A')).to eql(%i[train_case capital_word_case])
+    end
+
+    it 'respects allow_prefixed_underscores keyword argument' do
+      expect(LuckyCase.cases('_lotofcases', allow_prefixed_underscores: true)).to match_array(
+        %i[snake_case dash_case camel_case word_case]
+      )
+      expect(LuckyCase.cases('_lotofcases', allow_prefixed_underscores: false)).to be_nil
+    end
+  end
+
+  describe '#convert_case extended' do
+    it 'converts using symbols and lowercase strings and respects preserve_prefixed_underscores' do
+      expect(LuckyCase.convert_case('ExampleString', :snake_case)).to eql('example_string')
+      expect(LuckyCase.convert_case('ExampleString', 'dash_case')).to eql('example-string')
+      expect(LuckyCase.convert_case('_ExampleString', :pascal_case, preserve_prefixed_underscores: false)).to eql('ExampleString')
+    end
+
+    it 'raises InvalidCaseError listing valid types for invalid case_type' do
+      expect { LuckyCase.convert_case('foo_bar', :fantasia_case) }.to raise_error(InvalidCaseError) do |err|
+        expect(err.message).to include('Invalid case type')
+        expect(err.message).to include('snake_case')
+        expect(err.message).to include('mixed_case')
+      end
+    end
+
+    it 'accepts case-insensitive case_type names' do
+      expect(LuckyCase.convert_case('foo_bar', 'PASCAL_CASE')).to eql('FooBar')
+      expect(LuckyCase.convert_case('foo_bar', :PASCAL_CASE)).to eql('FooBar')
+      expect(LuckyCase.convert_case('foo_bar', 'Snake_Case')).to eql('foo_bar')
+    end
+  end
+
+  describe '#valid_case_type? extended' do
+    it 'accepts symbols and lowercase strings and rejects unknown or uppercase strings' do
+      expect(LuckyCase.valid_case_type?('snake_case')).to eql(true)
+      expect(LuckyCase.valid_case_type?('apple_case')).to eql(false)
+      expect(LuckyCase.valid_case_type?('SNAKE_CASE')).to eql(false)
+    end
+  end
+
+  describe '#valid_case_string? extended' do
+    it 'handles prefixed underscores, empty string, and numbers-only' do
+      expect(LuckyCase.valid_case_string?('_snake_case')).to eql(true)
+      expect(LuckyCase.valid_case_string?('___PascalCase')).to eql(true)
+      expect(LuckyCase.valid_case_string?('')).to eql(false)
+      expect(LuckyCase.valid_case_string?('1234')).to eql(false)
+    end
+  end
+
+  describe 'upper_case / upper_case? / lower_case / lower_case?' do
+    it 'converts and checks ASCII, numeric, and Unicode strings' do
+      expect(LuckyCase.upper_case('Hello_World-1')).to eql('HELLO_WORLD-1')
+      expect(LuckyCase.upper_case('äöü')).to eql('ÄÖÜ')
+      expect(LuckyCase.upper_case?('HELLO_WORLD-1')).to eql(true)
+      expect(LuckyCase.upper_case?('Hello_World')).to eql(false)
+      expect(LuckyCase.upper_case?('123')).to eql(true)
+      expect(LuckyCase.upper_case?('ÄÖÜ')).to eql(true)
+
+      expect(LuckyCase.lower_case('Hello_World-1')).to eql('hello_world-1')
+      expect(LuckyCase.lower_case('ÄÖÜ')).to eql('äöü')
+      expect(LuckyCase.lower_case?('hello_world-1')).to eql(true)
+      expect(LuckyCase.lower_case?('Hello_World')).to eql(false)
+      expect(LuckyCase.lower_case?('123')).to eql(true)
+      expect(LuckyCase.lower_case?('äöü')).to eql(true)
+    end
+  end
+
+  describe 'all 12 *_case? checkers with allow_prefixed_underscores' do
+    samples = {
+      snake_case?: '_snake_case_string',
+      upper_snake_case?: '__UPPER_SNAKE_CASE_STRING',
+      pascal_case?: '___PascalCaseString',
+      camel_case?: '_camelCaseString',
+      dash_case?: '__dash-case-string',
+      upper_dash_case?: '___UPPER-DASH-CASE-STRING',
+      train_case?: '_Train-Case-String',
+      word_case?: '__word case string',
+      upper_word_case?: '___UPPER WORD CASE',
+      capital_word_case?: '_Capital Word Case',
+      sentence_case?: '__Sentence case string',
+      mixed_case?: '___mixed_Case-string'
+    }
+
+    samples.each do |method, sample|
+      it "#{method} honors allow_prefixed_underscores default, true, and false" do
+        expect(LuckyCase.public_send(method, sample)).to eql(true)
+        expect(LuckyCase.public_send(method, sample, allow_prefixed_underscores: true)).to eql(true)
+        expect(LuckyCase.public_send(method, sample, allow_prefixed_underscores: false)).to eql(false)
+      end
+    end
+  end
+
+  describe 'capital / capitalize / decapitalize / capital? / capitalized? / decapitalized? / not_capital?' do
+    it 'returns empty string for empty input' do
+      expect(LuckyCase.capital('')).to eql('')
+      expect(LuckyCase.capitalize('')).to eql('')
+      expect(LuckyCase.decapitalize('')).to eql('')
+    end
+
+    it 'returns empty string for camel_case("")' do
+      expect(LuckyCase.camel_case('')).to eql('')
+      expect(LuckyCase.camel_case('___', preserve_prefixed_underscores: false)).to eql('')
+    end
+
+    it 'handles skip_prefixed_underscores on capital, capitalize, and decapitalize' do
+      expect(LuckyCase.capital('_hello')).to eql('_hello')
+      expect(LuckyCase.capital('_hello', skip_prefixed_underscores: true)).to eql('_Hello')
+      expect(LuckyCase.capitalize('_hello', skip_prefixed_underscores: true)).to eql('_Hello')
+      expect(LuckyCase.decapitalize('_Hello')).to eql('_Hello')
+      expect(LuckyCase.decapitalize('_Hello', skip_prefixed_underscores: true)).to eql('_hello')
+    end
+
+    it 'checks capital? and capitalized? with default and skip_prefixed_underscores' do
+      expect(LuckyCase.capital?('Hello')).to eql(true)
+      expect(LuckyCase.capital?('hello')).to eql(false)
+      expect(LuckyCase.capital?('_Hello')).to eql(false)
+      expect(LuckyCase.capital?('_Hello', skip_prefixed_underscores: true)).to eql(true)
+      expect(LuckyCase.capital?('_hello', skip_prefixed_underscores: true)).to eql(false)
+      expect(LuckyCase.capital?('')).to eql(false)
+      expect(LuckyCase.capitalized?('Hello')).to eql(true)
+      expect(LuckyCase.capitalized?('hello')).to eql(false)
+      expect(LuckyCase.capitalized?('_Hello', skip_prefixed_underscores: true)).to eql(true)
+    end
+
+    it 'checks decapitalized? and not_capital? with default and skip_prefixed_underscores' do
+      expect(LuckyCase.decapitalized?('hello')).to eql(true)
+      expect(LuckyCase.decapitalized?('Hello')).to eql(false)
+      expect(LuckyCase.decapitalized?('_hello', skip_prefixed_underscores: true)).to eql(true)
+      expect(LuckyCase.decapitalized?('_Hello', skip_prefixed_underscores: true)).to eql(false)
+
+      expect(LuckyCase.not_capital?('hello')).to eql(true)
+      expect(LuckyCase.not_capital?('Hello')).to eql(false)
+      expect(LuckyCase.not_capital?('_hello', skip_prefixed_underscores: true)).to eql(true)
+      expect(LuckyCase.not_capital?('_Hello', skip_prefixed_underscores: true)).to eql(false)
+    end
+  end
+
+  describe 'constantize and deconstantize error cases' do
+    it 'raises NameError for missing constant in constantize' do
+      expect { LuckyCase.constantize('definitely_missing_constant_xyz') }.to raise_error(NameError)
+    end
+
+    it 'raises InvalidCaseError for invalid case_type in deconstantize' do
+      expect { LuckyCase.deconstantize(String, case_type: :fantasia_case) }.to raise_error(InvalidCaseError)
+    end
+
+    it 'raises InvalidConstantError for non-constants and anonymous classes in deconstantize' do
+      ['not_a_const', 123, nil, Class.new].each do |invalid|
+        expect { LuckyCase.deconstantize(invalid) }.to raise_error(InvalidConstantError)
+      end
+    end
+  end
+
+  describe 'helper methods' do
+    it 'cut_underscores_at_start strips only leading underscores' do
+      expect(LuckyCase.cut_underscores_at_start('___hello')).to eql('hello')
+      expect(LuckyCase.cut_underscores_at_start('hello')).to eql('hello')
+      expect(LuckyCase.cut_underscores_at_start('___')).to eql('')
+      expect(LuckyCase.cut_underscores_at_start('')).to eql('')
+      expect(LuckyCase.cut_underscores_at_start('a_b_c')).to eql('a_b_c')
+    end
+
+    it 'underscores_at_start returns only leading underscores' do
+      expect(LuckyCase.underscores_at_start('___hello')).to eql('___')
+      expect(LuckyCase.underscores_at_start('hello')).to eql('')
+      expect(LuckyCase.underscores_at_start('___')).to eql('___')
+      expect(LuckyCase.underscores_at_start('')).to eql('')
+      expect(LuckyCase.underscores_at_start('a_b_c')).to eql('')
+    end
+
+    it 'split_case_string handles numbers, repeated separators, empty string, and Unicode' do
+      expect(LuckyCase.split_case_string('foo2Bar3')).to eql(%w[foo2 bar3])
+      expect(LuckyCase.split_case_string('foo__bar--baz  qux')).to eql(%w[foo bar baz qux])
+      expect(LuckyCase.split_case_string('')).to eql([])
+      expect(LuckyCase.split_case_string('überFall_Ärger')).to eql(%w[über fall ärger])
+    end
+  end
+
+  describe 'Unicode / UTF-8' do
+    it 'handles German umlauts, French accents, Greek, and Cyrillic' do
+      expect(LuckyCase.snake_case('ÜberFall')).to eql('über_fall')
+      expect(LuckyCase.snake_case?('über_fall')).to eql(true)
+      expect(LuckyCase.upper_snake_case?('ÜBER_FALL')).to eql(true)
+      expect(LuckyCase.pascal_case?('ÜberFall')).to eql(true)
+      expect(LuckyCase.snake_case?('café_crème')).to eql(true)
+      expect(LuckyCase.snake_case('ΑλφαΒητα')).to eql('αλφα_βητα')
+      expect(LuckyCase.pascal_case?('ΑλφαΒητα')).to eql(true)
+      expect(LuckyCase.snake_case('ПриветМир')).to eql('привет_мир')
+      expect(LuckyCase.pascal_case?('ПриветМир')).to eql(true)
+    end
+  end
+end
+
+#----------------------------------------------------------------------------------------------------

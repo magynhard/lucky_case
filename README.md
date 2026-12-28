@@ -125,6 +125,20 @@ b.letter_case                           # => :snake_case
 b.letter_cases                          # => [ :snake_case, :camel_case, :dash_case, :word_case ]
 ```
 
+*Note:* `LuckyCase.convert_case` accepts case-insensitive case type names (e.g. `:pascal_case`, `'pascal_case'`, or `'PASCAL_CASE'`), and `LuckyCase.deconstantize` raises `InvalidConstantError` if passed something other than a named `Module` or `Class`.
+
+### RBS Type Signatures (Optional)
+
+RBS type signatures are included with `lucky_case`:
+
+- **Core signatures (`sig/`):** Automatically picked up by Steep / RBS / Ruby LSP for `LuckyCase`, `InvalidCaseError`, and `InvalidConstantError` without augmenting `String`.
+- **Opt-in `String` monkey-patch signatures (`sig-optional/`):** If your project loads `require 'lucky_case/string'`, include `sig-optional` (containing `sig-optional/lucky_case/string.rbs`) in your RBS/Steep configuration:
+
+```bash
+rbs -I sig validate
+rbs -I sig -I sig-optional validate
+```
+
 
 
 

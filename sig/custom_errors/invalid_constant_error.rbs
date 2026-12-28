@@ -1,0 +1,2 @@
+class InvalidConstantError < StandardError
+end

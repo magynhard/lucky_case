@@ -1,0 +1,117 @@
+module LuckyCase
+  VERSION: String
+
+  type case_type = :snake_case
+                 | :upper_snake_case
+                 | :pascal_case
+                 | :camel_case
+                 | :dash_case
+                 | :upper_dash_case
+                 | :train_case
+                 | :word_case
+                 | :upper_word_case
+                 | :capital_word_case
+                 | :sentence_case
+                 | :mixed_case
+
+  type case_type_input = case_type | Symbol | String
+
+  type format_type = :capital | :upper_case | :lower_case
+
+  type deconstantize_target = :path | :string | String
+
+  CASES: Hash[case_type, Regexp]
+  FORMATS: Hash[format_type, Regexp]
+
+  def self.case: (String string, ?allow_prefixed_underscores: bool) -> case_type?
+
+  def self.cases: (String string, ?allow_prefixed_underscores: bool) -> Array[case_type]?
+
+  def self.convert_case: (String string, case_type_input case_type, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.valid_case_type?: (Symbol | String case_type) -> bool
+
+  def self.valid_case_string?: (String string) -> bool
+
+  def self.upper_case: (String string) -> String
+
+  def self.upper_case?: (String string) -> bool
+
+  def self.lower_case: (String string) -> String
+
+  def self.lower_case?: (String string) -> bool
+
+  def self.snake_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.snake_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.upper_snake_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.upper_snake_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.pascal_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.pascal_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.camel_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.camel_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.dash_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.dash_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.upper_dash_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.upper_dash_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.train_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.train_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.word_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.word_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.upper_word_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.upper_word_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.capital_word_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.capital_word_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.sentence_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.sentence_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.capital: (String string, ?skip_prefixed_underscores: bool) -> String
+
+  def self.capitalize: (String string, ?skip_prefixed_underscores: bool) -> String
+
+  def self.capital?: (String string, ?skip_prefixed_underscores: bool) -> bool
+
+  def self.capitalized?: (String string, ?skip_prefixed_underscores: bool) -> bool
+
+  def self.decapitalize: (String string, ?skip_prefixed_underscores: bool) -> String
+
+  def self.not_capital?: (String string, ?skip_prefixed_underscores: bool) -> bool
+
+  def self.decapitalized?: (String string, ?skip_prefixed_underscores: bool) -> bool
+
+  def self.mixed_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.mixed_case?: (String string, ?allow_prefixed_underscores: bool) -> bool
+
+  def self.swap_case: (String string, ?preserve_prefixed_underscores: bool) -> String
+
+  def self.constantize: (String string) -> untyped
+
+  def self.deconstantize: (Module constant, ?target: deconstantize_target, ?case_type: case_type_input?) -> String
+
+  def self.cut_underscores_at_start: (String string) -> String
+
+  def self.underscores_at_start: (String string) -> String
+
+  def self.split_case_string: (String string) -> Array[String]
+end

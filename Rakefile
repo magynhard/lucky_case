@@ -12,4 +12,13 @@ task :test do
   system 'rspec'
 end
 
+task :rbs do
+  cmd = 'rbs -I sig validate && rbs -I sig -I sig-optional validate'
+  if defined?(Bundler) && Bundler.respond_to?(:with_unbundled_env)
+    Bundler.with_unbundled_env { sh cmd }
+  else
+    sh cmd
+  end
+end
+
 RSpec::Core::RakeTask.new(:spec)
