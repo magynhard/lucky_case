@@ -3,7 +3,8 @@
 /Gemfile.lock
 /_yardoc/
 /coverage/
-/doc/
+/doc/*
+!/doc/_assets/
 /pkg/
 /spec/reports/
 /tmp/

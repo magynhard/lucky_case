@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="leafLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="55%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="slateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <path id="leafFull" d="M 0 0 C 12 -46, 52 -66, 80 -96 C 108 -126, 98 -182, 54 -194 C 28 -201, 10 -184, 0 -162 C -10 -184, -28 -201, -54 -194 C -98 -182, -108 -126, -80 -96 C -52 -66, -12 -46, 0 0 Z"/>
+    <path id="leafLeft" d="M 0 0 C -12 -46, -52 -66, -80 -96 C -108 -126, -98 -182, -54 -194 C -28 -201, -10 -184, 0 -162 Z"/>
+    <path id="leafRight" d="M 0 0 C 12 -46, 52 -66, 80 -96 C 108 -126, 98 -182, 54 -194 C 28 -201, 10 -184, 0 -162 Z"/>
+  </defs>
+
+  <!-- Center vertically (balanced top/bottom padding with stem) -->
+  <g transform="translate(0, -6)">
+  <!-- Stem (behind leaves) -->
+  <path
+    d="M 244 252 C 248 320, 256 392, 290 468 C 293 475, 302 476, 309 472 C 316 468, 319 460, 315 453 C 286 392, 276 322, 270 252 Z"
+    fill="url(#stemGrad)"
+    stroke="#0F172A"
+    stroke-width="14"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+
+  <!-- Four-leaf clover outer silhouette pass -->
+  <g transform="translate(256, 228) scale(0.94)">
+    <use href="#leafFull" transform="rotate(45)" fill="#0F172A" stroke="#0F172A" stroke-width="26" stroke-linejoin="round"/>
+    <use href="#leafFull" transform="rotate(135)" fill="#0F172A" stroke="#0F172A" stroke-width="26" stroke-linejoin="round"/>
+    <use href="#leafFull" transform="rotate(225)" fill="#0F172A" stroke="#0F172A" stroke-width="26" stroke-linejoin="round"/>
+    <use href="#leafFull" transform="rotate(315)" fill="#0F172A" stroke="#0F172A" stroke-width="26" stroke-linejoin="round"/>
+
+    <!-- Inner dark outline ring separating leaves subtly -->
+    <g transform="rotate(45)">
+      <use href="#leafLeft" fill="url(#leafLight)"/>
+      <use href="#leafRight" fill="url(#leafDark)"/>
+      <path d="M 0 -12 L 0 -158" stroke="#047857" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(135)">
+      <use href="#leafLeft" fill="url(#leafLight)"/>
+      <use href="#leafRight" fill="url(#leafDark)"/>
+      <path d="M 0 -12 L 0 -158" stroke="#047857" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(225)">
+      <use href="#leafLeft" fill="url(#leafDark)"/>
+      <use href="#leafRight" fill="url(#leafLight)"/>
+      <path d="M 0 -12 L 0 -158" stroke="#047857" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(315)">
+      <use href="#leafLeft" fill="url(#leafDark)"/>
+      <use href="#leafRight" fill="url(#leafLight)"/>
+      <path d="M 0 -12 L 0 -158" stroke="#047857" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Center JS-style rounded square emblem -->
+  <rect x="163" y="135" width="186" height="186" rx="42" fill="#0F172A"/>
+  <rect x="171" y="143" width="170" height="170" rx="35" fill="url(#slateGrad)" stroke="url(#goldGrad)" stroke-width="7"/>
+
+  <!-- Geometric bold "Aa" letter-case glyph (pure vector paths, no font dependency) -->
+  <g fill="url(#goldGrad)">
+    <!-- Uppercase A (x: 191..259, y: 190..266, optically balanced) -->
+    <path fill-rule="evenodd" d="
+      M 217 190 L 233 190 L 259 266 L 244 266 L 238.2 249 L 211.8 249 L 206 266 L 191 266 Z
+      M 225 210 L 216.1 236 L 233.9 236 Z
+    "/>
+    <!-- Lowercase single-story a (x: 269..325, y: 208..266, exact baseline y=266) -->
+    <path fill-rule="evenodd" d="
+      M 312 215.5
+      A 28 29 0 1 0 312 258.5
+      L 312 266
+      L 325 266
+      L 325 209
+      L 312 209
+      Z
+      M 296 221
+      A 14.5 16 0 1 1 296 253
+      A 14.5 16 0 1 1 296 221
+      Z
+    "/>
+  </g>
+  </g>
+</svg>

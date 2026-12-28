@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="doc/_assets/logo.png" alt="lucky_case logo" width="180" />
+</div>
+
 # lucky_case
 [![Gem](https://img.shields.io/gem/v/lucky_case?color=default&style=plastic&logo=ruby&logoColor=red)](https://rubygems.org/gems/lucky_case)
 ![downloads](https://img.shields.io/gem/dt/lucky_case?color=blue&style=plastic)
